@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fábrica - Comunicação Visual</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            dark: '#0a0d27',   // Azul escuro
+                            yellow: '#f3b61f', // Amarelo
+                            yellowDark: '#c28e10', // Sombra do amarelo
+                            light: '#2d82b7',  // Azul claro
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Inter', 'sans-serif'], // Pode trocar por uma fonte mais 'condensed' depois
+                    },
+                    animation: {
+                        'sway': 'sway 8s ease-in-out infinite',
+                        'flicker': 'flicker 4s infinite',
+                        'shine': 'shine 3s ease-in-out infinite'
+                    },
+                    keyframes: {
+                        sway: {
+                            '0%, 100%': { transform: 'rotate(-1deg) translateY(0px)' },
+                            '50%': { transform: 'rotate(1deg) translateY(-10px)' },
+                        },
+                        flicker: {
+                            '0%, 19%, 21%, 23%, 25%, 54%, 56%, 100%': {
+                                opacity: '1',
+                                textShadow: '0 0 10px #f3b61f, 0 0 20px #f3b61f, 0 0 40px #f3b61f'
+                            },
+                            '20%, 24%, 55%': {
+                                opacity: '0.8',
+                                textShadow: 'none'
+                            }
+                        },
+                        shine: {
+                            '0%': { transform: 'translateX(-100%) rotate(45deg)' },
+                            '100%': { transform: 'translateX(200%) rotate(45deg)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap');
+
+        body {
+            background-color: #0a0d27; /* Fundo escuro para destacar a luz */
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        /* Textura de parede industrial (Grid sutil) no fundo */
+        .bg-industrial {
+            background-image:
+                radial-gradient(rgba(45, 130, 183, 0.15) 2px, transparent 2px),
+                radial-gradient(rgba(45, 130, 183, 0.1) 1px, transparent 1px);
+            background-size: 60px 60px, 30px 30px;
+            background-position: 0 0, 15px 15px;
+        }
+
+        /* Efeito 3D para as letras de acrílico (Azul Escuro) */
+        .text-3d-dark {
+            text-shadow:
+                1px 1px 0 #cbd5e1,
+                2px 2px 0 #94a3b8,
+                3px 3px 0 #64748b,
+                4px 4px 5px rgba(0,0,0,0.3);
+        }
+
+        /* Efeito 3D para as letras Amarelas */
+        .text-3d-yellow {
+            color: #f3b61f;
+            text-shadow:
+                1px 1px 0px #d49d15,
+                2px 2px 0px #b88710,
+                3px 3px 0px #9c710a,
+                4px 4px 10px rgba(243, 182, 31, 0.6);
+        }
+
+        /* Caixa Luminosa (Backlight) */
+        .light-box {
+            background: linear-gradient(135deg, #ffffff 0%, #f0f4f8 100%);
+            box-shadow:
+                0 0 50px rgba(243, 182, 31, 0.15), /* Luz vaza ao redor */
+                inset 0 0 20px rgba(0,0,0,0.05), /* Sombra interna do acrílico */
+                0 25px 50px -12px rgba(0,0,0,0.6); /* Sombra pesada de profundidade */
+        }
+
+        /* Bordas de metal da placa (ACM escovado) */
+        .metal-frame {
+            border: 12px solid #e2e8f0;
+            border-top-color: #f8fafc;
+            border-left-color: #f1f5f9;
+            border-bottom-color: #cbd5e1;
+            border-right-color: #e2e8f0;
+            position: relative;
+        }
+
+        /* Parafusos nos cantos da placa */
+        .screw {
+            position: absolute;
+            width: 14px;
+            height: 14px;
+            background: #cbd5e1;
+            border-radius: 50%;
+            box-shadow: inset 1px 1px 3px rgba(255,255,255,0.8), inset -1px -1px 3px rgba(0,0,0,0.4), 1px 1px 2px rgba(0,0,0,0.3);
+        }
+        .screw::after { /* Fenda do parafuso */
+            content: '';
+            position: absolute;
+            top: 50%; left: 20%; right: 20%;
+            height: 1.5px;
+            background: rgba(0,0,0,0.3);
+            transform: translateY(-50%) rotate(45deg);
+        }
+
+        /* Animação do letreiro infinito (Marcas) */
+        @keyframes scrollMarquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .animate-marquee {
+            display: flex;
+            width: 200%; /* Dobro do tamanho para scroll infinito perfeito */
+            animation: scrollMarquee 25s linear infinite;
+        }
+        .animate-marquee:hover {
+            animation-play-state: paused;
+        }
+
+        /* Efeito Adesivo Descolando */
+        .sticker-effect {
+            position: relative;
+            background: #ffffff;
+        }
+        .sticker-effect::before {
+            content: '';
+            position: absolute;
+            top: 0; right: 0;
+            border-width: 0 40px 40px 0;
+            border-style: solid;
+            border-color: #0a0d27 #0a0d27 #f8fafc #f8fafc; /* Cores do fundo industrial e da placa */
+            box-shadow: -3px 3px 6px rgba(0,0,0,0.15);
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+        .group:hover .sticker-effect::before {
+            border-width: 0 60px 60px 0; /* Aumenta a dobra no hover */
+            box-shadow: -5px 5px 10px rgba(0,0,0,0.2);
+        }
+
+        /* Efeito Cartão Executivo Premium (Matte com Hot Stamping) */
+        .premium-card {
+            background-color: #1a1a2e;
+            background-image: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0) 100%);
+            box-shadow: inset 0 0 0 1px rgba(255,255,255,0.1), 0 10px 30px -10px rgba(0,0,0,0.8);
+            position: relative;
+            overflow: hidden;
+        }
+        /* O brilho metálico que passa pelo cartão */
+        .premium-card::after {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%; width: 200%; height: 200%;
+            background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(243,182,31,0.2) 50%, rgba(255,255,255,0) 100%);
+            transform: rotate(30deg) translateX(-100%);
+            transition: transform 0.6s ease-in-out;
+            pointer-events: none;
+        }
+        .group:hover .premium-card::after {
+            transform: rotate(30deg) translateX(100%);
+        }
+
+        /* Textura Envelopamento (Vinil Fibra de Carbono sutil) */
+        .wrap-texture {
+            background-color: #1f2937;
+            background-image:
+                linear-gradient(45deg, #111827 25%, transparent 25%, transparent 75%, #111827 75%, #111827),
+                linear-gradient(45deg, #111827 25%, transparent 25%, transparent 75%, #111827 75%, #111827);
+            background-size: 10px 10px;
+            background-position: 0 0, 5px 5px;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.8);
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800 antialiased bg-industrial min-h-screen flex flex-col relative">
+
+    <!-- Efeito de Luz de Fundo (Spotlight atrás da placa) -->
+    <div class="absolute top-[20%] left-1/2 -translate-x-1/2 w-[60vw] h-[60vh] bg-brand-light opacity-20 blur-[100px] rounded-full pointer-events-none z-0"></div>
+
+    <!-- Header Transparente para não brigar com a placa -->
+    <header class="w-full z-50 px-6 py-6 lg:px-12 relative">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <!-- Logo real da FÁBRICA -->
+            <a href="#" class="flex items-center">
+                <img src="logos/logo-fabrica.png" alt="FÁBRICA - Comunicação Visual" class="h-28 md:h-32 w-auto rounded-xl" />
+            </a>
+
+            <nav class="hidden md:flex gap-8 font-semibold text-gray-300">
+                <a href="#" class="hover:text-brand-yellow transition">Serviços</a>
+                <a href="#" class="hover:text-brand-yellow transition">Portfólio</a>
+                <a href="#" class="hover:text-brand-yellow transition">Sobre Nós</a>
+            </nav>
+
+            <a href="#" class="hidden md:inline-block bg-white/10 backdrop-blur-md border border-white/20 text-white font-bold py-2 px-6 rounded-full hover:bg-brand-yellow hover:text-brand-dark hover:border-brand-yellow transition duration-300">
+                Contato
+            </a>
+        </div>
+    </header>
+
+    <!-- Hero Section (A Placa) -->
+    <section class="flex-grow flex items-center justify-center relative z-10 px-4 pt-10 pb-20">
+
+        <!-- Cabos de aço segurando a placa -->
+        <div class="absolute top-0 left-[15%] md:left-[30%] w-1.5 h-32 md:h-48 bg-gradient-to-b from-gray-900 to-gray-400 shadow-[2px_0_5px_rgba(0,0,0,0.5)] z-0"></div>
+        <div class="absolute top-0 right-[15%] md:right-[30%] w-1.5 h-32 md:h-48 bg-gradient-to-b from-gray-900 to-gray-400 shadow-[2px_0_5px_rgba(0,0,0,0.5)] z-0"></div>
+
+        <!-- O Container da Placa (Com animação de balanço sutil) -->
+        <div class="w-full max-w-5xl light-box metal-frame rounded-2xl p-8 md:p-16 lg:p-24 relative mt-16 md:mt-24 animate-sway origin-top">
+
+            <!-- Parafusos -->
+            <div class="screw top-3 left-3"></div>
+            <div class="screw top-3 right-3"></div>
+            <div class="screw bottom-3 left-3"></div>
+            <div class="screw bottom-3 right-3"></div>
+
+            <!-- Reflexo de luz passando na placa (Brilho dinâmico) -->
+            <div class="absolute inset-0 overflow-hidden rounded-lg pointer-events-none">
+                <div class="absolute top-0 left-0 w-[200%] h-full bg-gradient-to-r from-transparent via-white/40 to-transparent animate-shine opacity-50"></div>
+            </div>
+
+            <div class="relative z-10 text-center flex flex-col items-center">
+
+                <!-- Etiqueta Flutuante (Estilo adesivo colado na placa) -->
+                <div class="bg-brand-light text-white text-xs font-bold uppercase tracking-widest py-1.5 px-4 rounded-full mb-6 transform -rotate-2 shadow-md border border-blue-400 inline-block">
+                    Produção Ágil & Qualidade Premium
+                </div>
+
+                <!-- Headline estilo Letra Caixa -->
+                <h1 class="text-3xl md:text-5xl lg:text-6xl font-black uppercase leading-[1.1] tracking-tighter mb-4 text-brand-dark">
+                    Gráfica e Comunicação Visual<br>
+                    Completa para a <span class="text-3d-yellow inline-block animate-flicker">sua empresa</span>
+                </h1>
+
+                <p class="text-lg md:text-2xl text-gray-600 font-medium max-w-2xl mx-auto mt-6 mb-10">
+                    Precisa de panfletos, envelopamento automotivo ou uma fachada nova? Faça seu projeto com quem entende. Orçamento rápido, material premium e instalação especializada.
+                </p>
+
+                <!-- Botões de Ação na Placa -->
+                <div class="flex flex-col sm:flex-row items-center gap-4 w-full justify-center">
+                    <!-- Botão Principal parecendo um botão físico de máquina/painel -->
+                    <a href="#" class="group relative bg-brand-dark text-white font-bold text-lg py-4 px-10 rounded-xl shadow-[0_6px_0_#060817,0_15px_20px_rgba(0,0,0,0.4)] hover:shadow-[0_2px_0_#060817,0_5px_10px_rgba(0,0,0,0.4)] hover:translate-y-[4px] transition-all duration-150 w-full sm:w-auto text-center flex items-center justify-center gap-3">
+                        Faça seu Orçamento
+                        <i class="fa-solid fa-arrow-right text-brand-yellow group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+
+                    <!-- Botão secundário estilo WhatsApp -->
+                    <a href="#" class="group bg-white text-brand-dark border-2 border-gray-200 font-bold text-lg py-4 px-8 rounded-xl shadow-[0_6px_0_#cbd5e1] hover:shadow-[0_2px_0_#cbd5e1] hover:translate-y-[4px] hover:border-brand-yellow transition-all duration-150 w-full sm:w-auto text-center flex items-center justify-center gap-3">
+                        <i class="fa-brands fa-whatsapp text-2xl text-green-500"></i>
+                        Falar com Especialista
+                    </a>
+                </div>
+
+            </div>
+
+            <!-- Etiqueta de "Selo" no canto da placa (Estilo garantia) -->
+            <div class="absolute -bottom-6 -right-6 md:-right-8 bg-brand-yellow text-brand-dark w-24 h-24 md:w-32 md:h-32 rounded-full flex flex-col items-center justify-center shadow-xl border-4 border-white transform rotate-12 z-20 hover:rotate-0 transition duration-300 cursor-default">
+                <i class="fa-solid fa-clock-rotate-left text-xl md:text-3xl mb-1"></i>
+                <span class="text-[10px] md:text-xs font-black uppercase leading-tight text-center">Entrega<br>Rápida</span>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Seção: Marcas que Confiam na Fábrica (Carrossel de Logos) -->
+    <section class="relative z-10 w-full bg-white border-y border-gray-100 py-6 overflow-hidden">
+
+        <style>
+            .logostrip { width: max-content; } /* sobrescreve o width:200% pra loop perfeito com imagens */
+            .logostrip__item { flex: 0 0 auto; height: 96px; display: flex; align-items: center; justify-content: center; }
+            .logostrip__item img { max-height: 100%; max-width: 240px; width: auto; object-fit: contain; transition: transform .3s ease; }
+            .logostrip__item:hover img { transform: scale(1.08); }
+            /* Fallback em texto enquanto o arquivo da logo não existe */
+            .logostrip__fallback { white-space: nowrap; font-weight: 800; font-size: 1.25rem; color: #94a3b8; text-transform: uppercase; letter-spacing: .02em; transition: color .3s ease; }
+            .logostrip__item:hover .logostrip__fallback { color: #0a0d27; }
+        </style>
+
+        <div class="text-center mb-6 px-4">
+            <h3 class="text-gray-500 text-sm md:text-base font-bold uppercase tracking-[0.2em]">Marcas que ganharam Destaque com a Fábrica</h3>
+        </div>
+
+        <!-- Container do Letreiro Infinito -->
+        <div class="w-full overflow-hidden relative">
+            <!-- Gradientes nas bordas para suavizar a entrada e saída das logos -->
+            <div class="absolute top-0 left-0 w-16 md:w-32 h-full bg-gradient-to-r from-white to-transparent z-10 pointer-events-none"></div>
+            <div class="absolute top-0 right-0 w-16 md:w-32 h-full bg-gradient-to-l from-white to-transparent z-10 pointer-events-none"></div>
+
+            <!-- Tira animada (preenchida via JS) -->
+            <div class="animate-marquee logostrip flex items-center gap-12 md:gap-20 px-10" id="logostrip"></div>
+        </div>
+
+        <script>
+            (function () {
+                // >>> Para adicionar/editar marcas: mexa só nesta lista. <<<
+                // Coloque os arquivos das logos em:  Site nick/logos/
+                var logos = [
+                    { src: 'logos/1.png', alt: 'Florybal Chocolate Caseiro' },
+                    { src: 'logos/2.png', alt: 'Ice Bar' },
+                    { src: 'logos/3.png', alt: 'Laghetto Hotéis, Resorts & Experiências' },
+                    { src: 'logos/4.png', alt: 'BR Munck Locações' },
+                    { src: 'logos/5.png', alt: 'Hard Rock Cafe Gramado' },
+                    { src: 'logos/6.png', alt: 'Du Verde Hidropônicos' },
+                    { src: 'logos/7.png', alt: 'Vitivinícola Jolimont' }
+                ];
+
+                var strip = document.getElementById('logostrip');
+                var itemHtml = logos.map(function (l) {
+                    return '<div class="logostrip__item"><img src="' + l.src + '" alt="' + l.alt + '" loading="lazy"></div>';
+                }).join('');
+                strip.innerHTML = itemHtml + itemHtml; // 2 conjuntos para o loop infinito
+
+                // Enquanto o arquivo da logo não existir, mostra o nome da marca em texto.
+                Array.prototype.forEach.call(strip.querySelectorAll('img'), function (img) {
+                    img.addEventListener('error', function () {
+                        var span = document.createElement('span');
+                        span.className = 'logostrip__fallback';
+                        span.textContent = img.alt;
+                        img.replaceWith(span);
+                    });
+                });
+            })();
+        </script>
+    </section>
+
+    <!-- Seção: Linha de Produção (Grid unificado com foto do trabalho) -->
+    <section class="relative z-10 w-full py-20 px-6 lg:px-12">
+        <div class="max-w-7xl mx-auto">
+
+            <div class="flex flex-col items-center mb-12 md:mb-16 text-center">
+                <div class="w-16 h-1 bg-brand-yellow mb-6"></div>
+                <h2 class="text-3xl md:text-5xl font-black text-white uppercase tracking-tight mb-4">O que a sua marca precisa hoje?</h2>
+                <p class="text-gray-400 text-lg max-w-xl">Da fachada gigante ao cartão de visita, produzimos tudo para destacar o seu negócio. Escolha uma categoria abaixo e peça seu orçamento.</p>
+            </div>
+
+            <!-- Grid unificado: foto em cima + texto curto -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                <!-- 1. Fachadas & Letreiros -->
+                <div class="group rounded-2xl overflow-hidden bg-white/[0.03] border border-white/10 hover:border-brand-yellow/40 hover:-translate-y-1 transition duration-300">
+                    <div class="relative aspect-[4/3] overflow-hidden bg-[#0a0d27]">
+                        <div class="absolute inset-0 flex flex-col items-center justify-center gap-2 text-gray-600 bg-gradient-to-br from-[#12172a] to-[#080b16]">
+                            <i class="fa-solid fa-store text-3xl opacity-70"></i>
+                            <span class="text-[10px] uppercase tracking-widest font-bold">Foto do trabalho</span>
+                        </div>
+                        <img src="fotos/fachadas.jpg" alt="Fachadas e letreiros" onerror="this.remove()" class="relative z-[1] w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    </div>
+                    <div class="p-5">
+                        <div class="flex items-center gap-2.5 mb-2">
+                            <span class="w-8 h-8 rounded-lg bg-brand-yellow/15 flex items-center justify-center flex-shrink-0"><i class="fa-solid fa-font text-brand-yellow text-sm"></i></span>
+                            <h3 class="text-lg font-black text-white uppercase tracking-tight leading-none">Fachadas & Letreiros</h3>
+                        </div>
+                        <p class="text-gray-400 text-sm leading-relaxed">Letra caixa, ACM e acrílico — com ou sem LED. Sua loja vista de longe.</p>
+                    </div>
+                </div>
+
+                <!-- 2. Adesivos & Vitrines -->
+                <div class="group rounded-2xl overflow-hidden bg-white/[0.03] border border-white/10 hover:border-brand-yellow/40 hover:-translate-y-1 transition duration-300">
+                    <div class="relative aspect-[4/3] overflow-hidden bg-[#0a0d27]">
+                        <div class="absolute inset-0 flex flex-col items-center justify-center gap-2 text-gray-600 bg-gradient-to-br from-[#12172a] to-[#080b16]">
+                            <i class="fa-solid fa-note-sticky text-3xl opacity-70"></i>
+                            <span class="text-[10px] uppercase tracking-widest font-bold">Foto do trabalho</span>
+                        </div>
+                        <img src="fotos/adesivos.jpg" alt="Adesivos e vitrines" onerror="this.remove()" class="relative z-[1] w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    </div>
+                    <div class="p-5">
+                        <div class="flex items-center gap-2.5 mb-2">
+                            <span class="w-8 h-8 rounded-lg bg-brand-yellow/15 flex items-center justify-center flex-shrink-0"><i class="fa-solid fa-note-sticky text-brand-yellow text-sm"></i></span>
+                            <h3 class="text-lg font-black text-white uppercase tracking-tight leading-none">Adesivos & Vitrines</h3>
+                        </div>
+                        <p class="text-gray-400 text-sm leading-relaxed">Recorte, jateado e impressão de alta resolução para vidros e ambientes.</p>
+                    </div>
+                </div>
+
+                <!-- 3. Envelopamento de Frota (com foto real) -->
+                <div class="group rounded-2xl overflow-hidden bg-white/[0.03] border border-white/10 hover:border-brand-yellow/40 hover:-translate-y-1 transition duration-300">
+                    <div class="relative aspect-[4/3] overflow-hidden bg-gradient-to-br from-[#12172a] to-[#080b16]">
+                        <img src="fotos/envelopamento.png" alt="Envelopamento de frota" onerror="this.remove()" class="relative z-[1] w-full h-full object-contain p-3 group-hover:scale-105 transition-transform duration-700">
+                    </div>
+                    <div class="p-5">
+                        <div class="flex items-center gap-2.5 mb-2">
+                            <span class="w-8 h-8 rounded-lg bg-brand-yellow/15 flex items-center justify-center flex-shrink-0"><i class="fa-solid fa-car-side text-brand-yellow text-sm"></i></span>
+                            <h3 class="text-lg font-black text-white uppercase tracking-tight leading-none">Envelopamento de Frota</h3>
+                        </div>
+                        <p class="text-gray-400 text-sm leading-relaxed">Vinil automotivo que vira outdoor sobre rodas, resistente ao sol.</p>
+                    </div>
+                </div>
+
+                <!-- 4. Cartões & Papelaria -->
+                <div class="group rounded-2xl overflow-hidden bg-white/[0.03] border border-white/10 hover:border-brand-yellow/40 hover:-translate-y-1 transition duration-300">
+                    <div class="relative aspect-[4/3] overflow-hidden bg-[#0a0d27]">
+                        <div class="absolute inset-0 flex flex-col items-center justify-center gap-2 text-gray-600 bg-gradient-to-br from-[#12172a] to-[#080b16]">
+                            <i class="fa-solid fa-id-card text-3xl opacity-70"></i>
+                            <span class="text-[10px] uppercase tracking-widest font-bold">Foto do trabalho</span>
+                        </div>
+                        <img src="fotos/cartoes.png" alt="Cartões e papelaria" onerror="this.remove()" class="relative z-[1] w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    </div>
+                    <div class="p-5">
+                        <div class="flex items-center gap-2.5 mb-2">
+                            <span class="w-8 h-8 rounded-lg bg-brand-yellow/15 flex items-center justify-center flex-shrink-0"><i class="fa-solid fa-id-card text-brand-yellow text-sm"></i></span>
+                            <h3 class="text-lg font-black text-white uppercase tracking-tight leading-none">Cartões & Papelaria</h3>
+                        </div>
+                        <p class="text-gray-400 text-sm leading-relaxed">Hot stamping, verniz UV e papéis especiais. Primeira impressão de impacto.</p>
+                    </div>
+                </div>
+
+                <!-- 5. Quadros Luminosos (mini quadro iluminado, estilo totem) -->
+                <div class="group rounded-2xl overflow-hidden bg-white/[0.03] border border-white/10 hover:border-brand-yellow/40 hover:-translate-y-1 transition duration-300">
+                    <div class="relative aspect-[4/3] overflow-hidden bg-gradient-to-br from-[#0e1320] to-[#050810] flex items-center justify-center">
+                        <!-- Halo de luz por fora (backlight) -->
+                        <div class="absolute w-[54%] h-[88%] rounded-xl blur-2xl opacity-70 bg-gradient-to-b from-brand-light/50 via-brand-light/20 to-brand-yellow/40 pointer-events-none"></div>
+                        <!-- Quadro / moldura iluminada -->
+                        <div class="relative h-[90%] aspect-[9/16] rounded-lg bg-[#0d0d12] p-1.5 border border-white/15 shadow-[0_0_22px_5px_rgba(150,225,255,0.4),0_0_55px_14px_rgba(243,182,31,0.18)]">
+                            <img src="fotos/luminosos.png" alt="Quadro luminoso com cardápio" onerror="this.remove()" class="w-full h-full object-cover rounded-md group-hover:scale-[1.03] transition-transform duration-700">
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex items-center gap-2.5 mb-2">
+                            <span class="w-8 h-8 rounded-lg bg-brand-yellow/15 flex items-center justify-center flex-shrink-0"><i class="fa-solid fa-lightbulb text-brand-yellow text-sm"></i></span>
+                            <h3 class="text-lg font-black text-white uppercase tracking-tight leading-none">Quadros Luminosos</h3>
+                        </div>
+                        <p class="text-gray-400 text-sm leading-relaxed">Painéis backlight e totens que destacam cardápio, ofertas e informações.</p>
+                    </div>
+                </div>
+
+                <!-- 6. CTA: Projeto sob medida -->
+                <div class="group rounded-2xl border border-brand-yellow/30 bg-brand-yellow/[0.06] hover:bg-brand-yellow/[0.1] hover:-translate-y-1 transition duration-300 flex flex-col items-center justify-center text-center p-8">
+                    <span class="w-14 h-14 rounded-full bg-brand-yellow flex items-center justify-center mb-4 shadow-[0_0_20px_rgba(243,182,31,0.4)]"><i class="fa-solid fa-wand-magic-sparkles text-brand-dark text-xl"></i></span>
+                    <h3 class="text-xl font-black text-white uppercase mb-2">Projeto sob medida</h3>
+                    <p class="text-gray-400 text-sm mb-5 max-w-[220px]">Não achou o que precisa? A gente cria do zero pra sua marca.</p>
+                    <a href="#" class="inline-flex items-center gap-2 bg-white text-brand-dark font-bold text-sm py-2.5 px-6 rounded-lg hover:bg-brand-yellow transition"><i class="fa-brands fa-whatsapp text-green-500"></i> Falar com a gente</a>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Seção: Envelopamento de Frotas (Estilo Landing Page Premium) -->
+    <section class="relative z-10 w-full py-16 px-4 lg:px-12 bg-[#050612]">
+        <div class="max-w-7xl mx-auto">
+
+            <!-- Container Principal do Split Screen -->
+            <div class="relative w-full rounded-[2rem] overflow-hidden bg-gradient-to-br from-brand-dark to-[#161a3c] shadow-2xl border border-gray-800 flex flex-col lg:flex-row items-center">
+
+                <!-- Textura de Fundo Subliminar (Fibra de Carbono) -->
+                <div class="absolute inset-0 opacity-20 pointer-events-none wrap-texture mix-blend-overlay"></div>
+
+                <!-- Lado Esquerdo: Copy e CTA (Conteúdo) -->
+                <div class="w-full lg:w-1/2 p-10 lg:p-16 z-10">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-yellow/10 border border-brand-yellow/30 text-brand-yellow text-sm font-bold uppercase tracking-wider mb-6">
+                        <i class="fa-solid fa-car-side"></i> Outdoor em Movimento
+                    </div>
+
+                    <h2 class="text-3xl md:text-5xl font-black text-white leading-tight mb-6">
+                        Desenvolvemos a arte para sua frota em <span class="text-brand-yellow border-b-4 border-brand-yellow pb-1">tempo recorde.</span>
+                    </h2>
+
+                    <p class="text-gray-300 text-lg md:text-xl mb-8 leading-relaxed">
+                        Transforme os veículos da sua empresa em máquinas de vendas e autoridade. Temos uma equipe de designers e aplicadores exclusivos para cuidar da identidade visual da sua marca sobre rodas.
+                    </p>
+
+                    <!-- Benefícios (Checklist) -->
+                    <ul class="space-y-4 mb-10">
+                        <li class="flex items-start gap-3">
+                            <div class="mt-1 w-6 h-6 rounded-full bg-green-500/20 flex items-center justify-center flex-shrink-0">
+                                <i class="fa-solid fa-check text-green-400 text-sm"></i>
+                            </div>
+                            <span class="text-gray-200 font-medium">Vinil Automotivo Premium (Protege a pintura original)</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <div class="mt-1 w-6 h-6 rounded-full bg-green-500/20 flex items-center justify-center flex-shrink-0">
+                                <i class="fa-solid fa-check text-green-400 text-sm"></i>
+                            </div>
+                            <span class="text-gray-200 font-medium">Aplicação impecável sem bolhas ou descolamentos</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <div class="mt-1 w-6 h-6 rounded-full bg-green-500/20 flex items-center justify-center flex-shrink-0">
+                                <i class="fa-solid fa-check text-green-400 text-sm"></i>
+                            </div>
+                            <span class="text-gray-200 font-medium">Design focado em conversão e legibilidade</span>
+                        </li>
+                    </ul>
+
+                    <!-- Botões de Ação -->
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="#" class="bg-white text-brand-dark font-bold text-lg py-3 px-8 rounded-full shadow-lg hover:bg-gray-100 hover:scale-105 transition-all text-center">
+                            Ver Projetos
+                        </a>
+                        <a href="#" class="bg-transparent border-2 border-white text-white font-bold text-lg py-3 px-8 rounded-full hover:bg-white/10 transition-all text-center flex items-center justify-center gap-2">
+                            Falar no WhatsApp
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Lado Direito: Imagem do Veículo Real (Farias Rações) -->
+                <div class="w-full lg:w-1/2 relative h-[380px] lg:h-[600px] flex items-center justify-center z-10 bg-gradient-to-l from-black/40 to-transparent p-2">
+                    <!-- Efeito de Luz de Fundo no Carro -->
+                    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-3/4 h-3/4 bg-brand-light/30 blur-[80px] rounded-full pointer-events-none"></div>
+
+                    <div class="relative w-full max-w-full h-full flex items-center justify-center transform lg:scale-110 hover:scale-[1.16] transition-transform duration-700 ease-in-out cursor-pointer group">
+
+                        <!-- Elemento flutuante de "Prova Social" -->
+                        <div class="absolute top-4 right-4 md:top-10 md:right-10 bg-brand-yellow text-brand-dark px-4 py-2 rounded-lg font-bold text-sm shadow-xl transform rotate-3 group-hover:rotate-6 transition-transform z-20">
+                            Durabilidade de 5+ anos
+                        </div>
+
+                        <!-- Etiqueta de "Case de Sucesso" -->
+                        <div class="absolute bottom-4 left-4 bg-[#0a0d27]/80 backdrop-blur-sm border border-white/10 text-white px-3 py-1.5 rounded text-xs font-semibold shadow-lg z-20 flex items-center gap-2">
+                            <i class="fa-solid fa-camera text-brand-yellow"></i> Projeto: Farias Rações
+                        </div>
+
+                        <!-- Imagem do Veículo Envelopado (Farias Rações) -->
+                        <img src="Carro/carro-farias-trim.png" alt="Picape Fiat Strada envelopada Farias Rações" class="w-full h-auto max-h-full object-contain drop-shadow-[0_25px_35px_rgba(0,0,0,0.85)] z-10 relative">
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- Curva de Transição (Do Escuro para o Claro) -->
+    <div class="w-full h-16 md:h-24 bg-[#f8fafc] rounded-t-[3rem] md:rounded-t-[5rem] -mt-8 md:-mt-12 relative z-20"></div>
+
+    <!-- Seção de Portfólio (Esteira de Impressão) -->
+    <section id="portfolio" class="relative z-10 w-full pb-24 pt-12 px-4 lg:px-12 bg-[#f8fafc] overflow-hidden">
+
+        <!-- Estilos da esteira de impressão (escopo desta seção) -->
+        <style>
+            .press { max-width: 1000px; margin: 0 auto; position: relative; }
+
+            /* --- Máquina / Plotter --- */
+            .press__machine { position: relative; z-index: 3; padding: 15px 20px 0; border-radius: 18px 18px 6px 6px; border: 1px solid #2b3346;
+                background: linear-gradient(180deg, #262d3f, #141824);
+                box-shadow: 0 24px 40px -18px rgba(10,13,39,.55), inset 0 1px 0 rgba(255,255,255,.08); }
+            .press__topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 13px; }
+            .press__brand { display: flex; align-items: center; gap: 8px; color: #cbd5e1; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .12em; }
+            .press__brand i { color: #f3b61f; }
+            .press__leds { display: flex; gap: 7px; }
+            .press__leds .led { width: 9px; height: 9px; border-radius: 50%; background: #374151; box-shadow: inset 0 0 2px rgba(0,0,0,.6); }
+            .press__leds .led--on { background: #22c55e; box-shadow: 0 0 8px #22c55e; }
+            .press__leds .led--y { background: #f3b61f; box-shadow: 0 0 8px #f3b61f; animation: ledBlink 1.6s steps(1) infinite; }
+            @keyframes ledBlink { 50% { opacity: .3; } }
+            /* trilho + cabeçote de impressão */
+            .press__rail { position: relative; height: 15px; border-radius: 7px; overflow: hidden;
+                background: linear-gradient(180deg, #0b0e18, #1b2233); box-shadow: inset 0 2px 4px rgba(0,0,0,.6); }
+            .press__head { position: absolute; top: 2px; left: calc(100% - 64px); width: 58px; height: 11px; border-radius: 4px;
+                background: linear-gradient(180deg, #f3b61f, #c28e10); box-shadow: 0 0 10px rgba(243,182,31,.5);
+                animation: headPass 4.5s ease-in-out infinite; }
+            .press__head span { position: absolute; bottom: -5px; left: 50%; transform: translateX(-50%); width: 2px; height: 5px; background: #f3b61f; box-shadow: 0 0 6px #f3b61f; }
+            @keyframes headMove { from { left: 6px; } to { left: calc(100% - 64px); } }
+            /* Passada única na impressão: sai da direita, vai à esquerda e VOLTA pra direita (fim = imagem trocada) */
+            @keyframes headPass { 0% { left: calc(100% - 64px); } 50% { left: 6px; } 100% { left: calc(100% - 64px); } }
+            /* fenda de saída do papel */
+            .press__slot { position: relative; height: 12px; margin: 14px -20px 0; background: #05070f; box-shadow: inset 0 3px 6px rgba(0,0,0,.9); }
+            .press__slot::after { content: ""; position: absolute; left: 22px; right: 22px; top: 4px; height: 2px; background: linear-gradient(90deg, transparent, #2d82b7, transparent); opacity: .55; }
+
+            /* --- Folha impressa em destaque (sai da máquina) --- */
+            .press__tray { position: relative; z-index: 2; display: flex; justify-content: center; margin-top: -6px; padding-top: 6px; }
+            .sheet { position: relative; width: 100%; background: #fff; border-radius: 4px 4px 7px 7px; overflow: hidden; border: 1px solid #e5e7eb;
+                box-shadow: 0 32px 55px -20px rgba(10,13,39,.45), 0 2px 0 rgba(0,0,0,.05); }
+            .sheet.is-printing { animation: emerge .55s ease; }
+            @keyframes emerge { from { transform: translateY(-50px); } to { transform: translateY(0); } }
+            .sheet__frame { position: relative; overflow: hidden; background: #0a0d27; }
+            .sheet__img { display: block; width: 100%; height: auto; }
+            .sheet.is-printing .sheet__img { animation: reveal .95s ease both; }
+            @keyframes reveal { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+            .sheet__scan { position: absolute; left: 0; right: 0; top: 0; height: 7px; opacity: 0; z-index: 3; pointer-events: none;
+                background: linear-gradient(90deg, #2d82b7, #f3b61f, #e11d48, #22c55e); box-shadow: 0 0 18px rgba(243,182,31,.85); }
+            .sheet.is-printing .sheet__scan { animation: scan .95s ease both; }
+            @keyframes scan { 0% { top: 0; opacity: 1; } 92% { opacity: 1; } 100% { top: 100%; opacity: 0; } }
+            .sheet__label { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; padding: 14px 16px; background: #fff; }
+            .sheet__client { font-weight: 800; color: #0a0d27; font-size: 1.05rem; line-height: 1.15; }
+            .sheet__cat { font-size: .8rem; color: #64748b; margin-top: 2px; }
+            .sheet__mats { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+            .sheet__mat { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; color: #0a0d27; background: #f3b61f; padding: 4px 9px; border-radius: 999px; }
+
+            /* --- Esteira / Conveyor --- */
+            .belt { position: relative; margin-top: 26px; padding: 18px 0; border-radius: 14px; overflow: hidden; border: 1px solid #1b2233;
+                background: linear-gradient(180deg, #0e1320, #070a12); box-shadow: inset 0 0 30px rgba(0,0,0,.85), 0 16px 30px -16px rgba(0,0,0,.5); }
+            .belt::before, .belt::after { content: ""; position: absolute; top: 0; bottom: 0; width: 64px; z-index: 4; pointer-events: none; }
+            .belt::before { left: 0; background: linear-gradient(90deg, #070a12, transparent); }
+            .belt::after { right: 0; background: linear-gradient(270deg, #070a12, transparent); }
+            .belt__tread { position: absolute; inset: 0; z-index: 1; opacity: .55;
+                background: repeating-linear-gradient(90deg, #141a28 0 24px, #0d121d 24px 48px); animation: tread 2s linear infinite; }
+            .belt__track { position: relative; z-index: 2; display: flex; gap: 18px; width: max-content; padding: 0 18px; animation: beltMove 28s linear infinite; }
+            .belt:hover .belt__track, .belt:hover .belt__tread { animation-play-state: paused; }
+            @keyframes tread { to { background-position-x: -48px; } }
+            @keyframes beltMove { to { transform: translateX(-50%); } }
+            .chip { position: relative; flex: 0 0 auto; width: 152px; padding: 0; border: 0; cursor: pointer; border-radius: 5px 5px 4px 4px; overflow: hidden; background: #fff;
+                box-shadow: 0 10px 18px rgba(0,0,0,.4); transition: transform .2s ease; }
+            .chip:hover { transform: translateY(-8px) rotate(-1deg); }
+            .chip img { display: block; width: 100%; height: 96px; object-fit: cover; }
+            .chip__t { padding: 8px 8px 10px; font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: .03em; color: #0a0d27; text-align: left; }
+            .chip.is-active { outline: 3px solid #f3b61f; outline-offset: -1px; }
+            .chip.is-active .chip__t { color: #c28e10; }
+
+            /* --- Controles --- */
+            .press__controls { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: center; margin-top: 28px; }
+            .press__btn { display: inline-flex; align-items: center; gap: 10px; border: 0; cursor: pointer; padding: 14px 26px; border-radius: 12px;
+                background: #0a0d27; color: #fff; font-weight: 800; font-size: 1rem; box-shadow: 0 6px 0 #060817; transition: transform .12s, box-shadow .12s, background .15s; }
+            .press__btn:hover { background: #11163a; }
+            .press__btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #060817; }
+            .press__btn i { color: #f3b61f; }
+            .press__btn:disabled { opacity: .55; cursor: default; transform: translateY(4px); box-shadow: 0 2px 0 #060817; }
+            .press__hint { display: inline-flex; align-items: center; gap: 7px; color: #64748b; font-size: .85rem; font-weight: 600; }
+
+            @media (prefers-reduced-motion: reduce) {
+                .press__head, .belt__track, .belt__tread { animation: none !important; }
+            }
+        </style>
+
+        <!-- Textura Sutil de Parede Branca / Grid -->
+        <div class="absolute inset-0 opacity-40 pointer-events-none" style="background-image: radial-gradient(#cbd5e1 1px, transparent 1px); background-size: 30px 30px;"></div>
+
+        <div class="max-w-6xl mx-auto relative z-10">
+
+            <!-- Cabeçalho da Seção -->
+            <div class="text-center mb-10 md:mb-14">
+                <span class="inline-flex items-center gap-2 py-1 px-3 rounded-full bg-brand-light/10 text-brand-light font-bold uppercase tracking-widest text-xs mb-4 border border-brand-light/20">
+                    <i class="fa-solid fa-print"></i> Recém-saído da máquina
+                </span>
+                <h2 class="text-3xl md:text-5xl font-black text-brand-dark uppercase tracking-tight mb-4">Não importa o tamanho do seu projeto: nós temos estrutura para entregar.</h2>
+                <p class="text-gray-500 text-lg max-w-2xl mx-auto">Seja uma única peça personalizada ou a comunicação visual de uma rede inteira de lojas, nosso parque gráfico executa qualquer demanda com agilidade e acabamento impecável.</p>
+            </div>
+
+            <!-- ESTEIRA DE IMPRESSÃO -->
+            <div class="press" id="press">
+
+                <!-- Máquina / Plotter -->
+                <div class="press__machine">
+                    <div class="press__topbar">
+                        <div class="press__brand"><i class="fa-solid fa-print"></i> Fábrica · Plotter de Grande Formato</div>
+                        <div class="press__leds"><span class="led led--on"></span><span class="led"></span><span class="led led--y"></span></div>
+                    </div>
+                    <div class="press__rail"><div class="press__head"><span></span></div></div>
+                    <div class="press__slot"></div>
+                </div>
+
+                <!-- Folha impressa em destaque -->
+                <div class="press__tray">
+                    <div class="sheet" id="sheet">
+                        <div class="sheet__frame">
+                            <img class="sheet__img" id="sheetImg" alt="">
+                            <div class="sheet__scan"></div>
+                        </div>
+                        <div class="sheet__label">
+                            <div>
+                                <p class="sheet__client" id="sheetClient">—</p>
+                                <p class="sheet__cat" id="sheetCat">—</p>
+                            </div>
+                            <div class="sheet__mats" id="sheetMats"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Controles -->
+                <div class="press__controls">
+                    <button class="press__btn" id="prevBtn" type="button"><i class="fa-solid fa-arrow-left"></i> Anterior</button>
+                    <button class="press__btn" id="nextBtn" type="button">Próxima peça <i class="fa-solid fa-print"></i></button>
+                </div>
+
+            </div>
+
+            <!-- Botão de Ação -->
+            <div class="mt-14 text-center">
+                <a href="#" class="inline-flex items-center justify-center gap-3 bg-white border-2 border-brand-dark text-brand-dark font-bold text-lg py-4 px-10 rounded-xl shadow-[0_4px_0_#0a0d27] hover:shadow-[0_0px_0_#0a0d27] hover:translate-y-1 transition-all duration-150">
+                    <i class="fa-brands fa-instagram text-2xl"></i> Ver mais no Instagram
+                </a>
+            </div>
+
+        </div>
+
+        <script>
+            (function () {
+                // Peças reais que "saem" da máquina. Troque os caminhos por outras fotos quando quiser.
+                var projects = [
+                    { client: 'Florybal · Inverno', cat: 'Banner de Campanha', img: 'fotos/banner-inverno.jpg', mats: ['Lona', 'Impressão HD'] },
+                    { client: 'Loja de Tintas', cat: 'Banner Promocional', img: 'fotos/press-tintas.png', mats: ['Lona', 'Impressão HD'] },
+                    { client: 'Moda Feminina', cat: 'Banner · Coleção Jeans', img: 'fotos/press-moda.png', mats: ['Impressão HD', 'Alta Resolução'] },
+                    { client: 'Hamburgueria', cat: 'Banner Promoção', img: 'fotos/press-hamburguer.png', mats: ['Lona', 'Impressão HD'] },
+                    { client: 'Select Pet Food', cat: 'Banner de Campanha', img: 'fotos/press-4.png', mats: ['Impressão HD', 'Acabamento'] }
+                ];
+
+                var press = document.getElementById('press');
+                var sheet = document.getElementById('sheet');
+                var sheetImg = document.getElementById('sheetImg');
+                var sheetClient = document.getElementById('sheetClient');
+                var sheetCat = document.getElementById('sheetCat');
+                var sheetMats = document.getElementById('sheetMats');
+                var prevBtn = document.getElementById('prevBtn');
+                var nextBtn = document.getElementById('nextBtn');
+                var idx = 0, printing = false;
+
+                function show(i, animate) {
+                    idx = (i % projects.length + projects.length) % projects.length;
+                    var p = projects[idx];
+                    sheetImg.src = p.img;
+                    sheetImg.alt = p.client + ' — ' + p.cat;
+                    sheetClient.textContent = p.client;
+                    sheetCat.textContent = p.cat;
+                    sheetMats.innerHTML = p.mats.map(function (m) { return '<span class="sheet__mat">' + m + '</span>'; }).join('');
+                    if (animate) {
+                        printing = true;
+                        prevBtn.disabled = nextBtn.disabled = true;
+                        press.classList.add('press--printing');
+                        sheet.classList.remove('is-printing');
+                        void sheet.offsetWidth; // reinicia a animação
+                        sheet.classList.add('is-printing');
+                        window.setTimeout(function () {
+                            printing = false;
+                            prevBtn.disabled = nextBtn.disabled = false;
+                            press.classList.remove('press--printing');
+                        }, 950);
+                    }
+                }
+
+                // O cabeçote fica em loop contínuo (CSS). A cada volta completa (ao chegar
+                // de novo na direita), o próximo banner sai impresso automaticamente.
+                var head = document.querySelector('.press__head');
+                head.addEventListener('animationiteration', function () {
+                    if (!printing) show(idx + 1, true);
+                });
+
+                prevBtn.addEventListener('click', function () { if (!printing) show(idx - 1, true); });
+                nextBtn.addEventListener('click', function () { if (!printing) show(idx + 1, true); });
+
+                show(0, false);
+                scheduleAuto();
+            })();
+        </script>
+    </section>
+
+    <!-- Seção de Conversão: Por que escolher a Fábrica? -->
+    <section class="w-full py-24 bg-white relative overflow-hidden">
+
+        <!-- Elemento Gráfico de Fundo (Engrenagem Gigante Sutil) -->
+        <div class="absolute -right-32 top-1/2 -translate-y-1/2 text-gray-50 opacity-50 z-0">
+            <i class="fa-solid fa-gear text-[500px] animate-[spin_120s_linear_infinite]"></i>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 lg:px-12 relative z-10 flex flex-col lg:flex-row items-center gap-16">
+
+            <!-- Texto de Persuasão (Alívio de Objeções) -->
+            <div class="w-full lg:w-1/2">
+                <div class="w-16 h-1 bg-brand-yellow mb-6"></div>
+                <h2 class="text-3xl md:text-5xl font-black text-brand-dark leading-tight mb-6">
+                    A Gráfica que <br><span class="text-brand-light">Cumpre Prazo</span> e <span class="text-brand-light">Cumpre o Prometido.</span>
+                </h2>
+                <p class="text-gray-600 text-lg mb-8 leading-relaxed">
+                    Sabemos que a comunicação visual é o rosto do seu negócio e que você não tem tempo para refações. Nossa "Fábrica" é desenhada para um processo liso: do orçamento claro à instalação perfeita, sem letras miúdas.
+                </p>
+
+                <!-- Checklist de Valor (Destaques) -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-10">
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-full bg-brand-yellow/20 flex items-center justify-center flex-shrink-0">
+                            <i class="fa-solid fa-stopwatch text-brand-yellowDark text-xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gray-800">Orçamento em 24h</h4>
+                            <p class="text-sm text-gray-500">Respostas rápidas e transparentes.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-full bg-brand-light/10 flex items-center justify-center flex-shrink-0">
+                            <i class="fa-solid fa-ruler-combined text-brand-light text-xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gray-800">Acabamento Fino</h4>
+                            <p class="text-sm text-gray-500">Materiais de primeira, sem economia boba.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-full bg-gray-100 flex items-center justify-center flex-shrink-0">
+                            <i class="fa-solid fa-truck-fast text-gray-600 text-xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gray-800">Instalação Própria</h4>
+                            <p class="text-sm text-gray-500">Equipe treinada, limpa e segura.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-full bg-green-100 flex items-center justify-center flex-shrink-0">
+                            <i class="fa-solid fa-headset text-green-600 text-xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gray-800">Suporte Humano</h4>
+                            <p class="text-sm text-gray-500">Fale com pessoas, não robôs.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CTA Card (O convite final) -->
+            <div class="w-full lg:w-1/2">
+                <div class="bg-gray-50 border-2 border-gray-100 rounded-3xl p-8 md:p-12 text-center shadow-[0_20px_50px_rgba(0,0,0,0.05)] transform hover:-translate-y-2 transition-transform duration-300">
+                    <div class="w-20 h-20 mx-auto bg-green-500 rounded-full flex items-center justify-center mb-6 shadow-lg shadow-green-500/30">
+                        <i class="fa-brands fa-whatsapp text-4xl text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-black text-brand-dark mb-4">Mande seu projeto pra gente.</h3>
+                    <p class="text-gray-600 mb-8">Nossos consultores estão no WhatsApp prontos para analisar seu arquivo ou sua ideia e montar a melhor proposta de custo-benefício.</p>
+
+                    <a href="#" class="block w-full bg-brand-dark text-white font-bold text-lg py-4 px-8 rounded-xl shadow-[0_6px_0_#060817] hover:shadow-[0_2px_0_#060817] hover:translate-y-[4px] transition-all duration-150 mb-4">
+                        Iniciar Atendimento no WhatsApp
+                    </a>
+
+                    <p class="text-xs text-gray-400 font-medium"><i class="fa-solid fa-lock text-gray-300 mr-1"></i> Seus arquivos e ideias estão seguros conosco.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Seção de Menu Boards Digitais (Estilo Showcase Premium Frontal) -->
+    <section class="w-full py-24 bg-gradient-to-b from-[#050612] to-brand-dark relative overflow-hidden border-t border-white/5">
+
+        <!-- Luz de fundo centralizada -->
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80vw] h-[80vw] md:w-[40vw] md:h-[40vw] bg-brand-light/10 blur-[120px] rounded-full pointer-events-none z-0"></div>
+
+        <div class="max-w-7xl mx-auto px-6 lg:px-12 relative z-10 w-full flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-8">
+
+            <!-- Lado Esquerdo: Copy e Argumentos de Venda -->
+            <div class="w-full lg:w-5/12 text-left z-20">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-light/10 border border-brand-light/30 text-brand-light text-sm font-bold uppercase tracking-wider mb-6">
+                    <i class="fa-solid fa-lightbulb text-brand-yellow"></i> Quadro Luminoso · Backlight
+                </div>
+
+                <h2 class="text-4xl md:text-5xl lg:text-6xl font-black text-white leading-tight mb-6 tracking-tight">
+                    O seu cardápio <br>ganhou <span class="text-brand-yellow">Luz.</span>
+                </h2>
+
+                <p class="text-gray-300 text-lg mb-10 leading-relaxed font-light">
+                    Um quadro de luz com a sua arte impressa em alta resolução por dentro. A iluminação de LED destaca o cardápio, as promoções e as informações — de dia ou de noite — e prende o olhar do cliente na hora de escolher.
+                </p>
+
+                <!-- Benefícios em formato de "Features" modernas -->
+                <div class="space-y-6 mb-10">
+                    <div class="flex gap-4 items-start group cursor-default">
+                        <div class="w-12 h-12 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center flex-shrink-0 group-hover:bg-brand-yellow/20 transition-colors">
+                            <i class="fa-solid fa-lightbulb text-xl text-brand-yellow"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-white font-bold text-lg mb-1">Luz que dá destaque</h4>
+                            <p class="text-gray-400 text-sm">O painel backlight ilumina a lâmina impressa por inteiro, com brilho uniforme e sem sombras, fazendo cores e preços saltarem aos olhos em qualquer ambiente.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-4 items-start group cursor-default">
+                        <div class="w-12 h-12 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center flex-shrink-0 group-hover:bg-brand-light/20 transition-colors">
+                            <i class="fa-solid fa-arrows-rotate text-xl text-white"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-white font-bold text-lg mb-1">Trocou o cardápio? Trocou a lâmina.</h4>
+                            <p class="text-gray-400 text-sm">Mudou preço ou item? A gente reimprime a folha e você troca em segundos — sem obra e sem complicação. E o layout a nossa equipe cria pra abrir o apetite.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <a href="#" class="inline-flex items-center justify-center w-full sm:w-auto gap-3 bg-white text-brand-dark font-black text-lg py-4 px-10 rounded-xl hover:bg-brand-yellow hover:scale-105 transition-all duration-300 shadow-[0_0_20px_rgba(255,255,255,0.1)]">
+                    Quero um Quadro Luminoso
+                </a>
+            </div>
+
+            <!-- Lado Direito: O Totem Frontal Realista com a Arte do Chá -->
+            <div class="w-full lg:w-7/12 flex justify-center relative z-20 mt-10 lg:mt-0">
+
+                <!-- Chão Virtual (Reflexo e Sombra na base) -->
+                <div class="absolute bottom-[-20px] left-1/2 -translate-x-1/2 w-[80%] h-12 bg-black/50 blur-xl rounded-[100%]"></div>
+                <div class="absolute bottom-[-10px] left-1/2 -translate-x-1/2 w-[60%] h-4 bg-brand-light/30 blur-md rounded-[100%]"></div>
+
+                <!-- O Totem / Tela Digital (Estilo Kiosk Vertical) -->
+                <style>
+                    /* Halo de luz atrás do totem (backlight luminoso) */
+                    .totem-glow {
+                        background:
+                            radial-gradient(circle at 50% 40%, rgba(150,230,255,.6), rgba(150,230,255,0) 62%),
+                            radial-gradient(circle at 50% 72%, rgba(255,196,96,.5), rgba(255,196,96,0) 60%);
+                        filter: blur(48px);
+                        animation: totemPulse 3.6s ease-in-out infinite;
+                    }
+                    @keyframes totemPulse {
+                        0%, 100% { opacity: .7; transform: translateX(-50%) scale(1); }
+                        50%      { opacity: 1;  transform: translateX(-50%) scale(1.05); }
+                    }
+                    /* Brilho de emissão ao redor da moldura (a tela "acesa") */
+                    .screen-lit { animation: screenLit 3.6s ease-in-out infinite; }
+                    @keyframes screenLit {
+                        0%, 100% { box-shadow: 0 20px 50px rgba(0,0,0,.8), inset 0 0 0 1px rgba(255,255,255,.1), 0 0 40px 6px rgba(150,225,255,.35), 0 0 90px 14px rgba(255,196,96,.15); }
+                        50%      { box-shadow: 0 20px 50px rgba(0,0,0,.8), inset 0 0 0 1px rgba(255,255,255,.1), 0 0 60px 12px rgba(150,225,255,.6), 0 0 120px 24px rgba(255,196,96,.28); }
+                    }
+                    @media (prefers-reduced-motion: reduce) { .totem-glow, .screen-lit { animation: none; } }
+                </style>
+                <div class="relative flex flex-col items-center">
+
+                    <!-- Halo de luz (backlight do totem luminoso) -->
+                    <div class="totem-glow absolute left-1/2 top-2 w-[260px] md:w-[320px] h-[500px] md:h-[610px] rounded-[46px] pointer-events-none z-0"></div>
+
+                    <!-- Moldura da Tela -->
+                    <div class="screen-lit relative w-[280px] md:w-[340px] bg-[#111] p-2.5 rounded-2xl md:rounded-3xl border border-gray-700 z-10 group">
+
+                        <!-- A Tela em si (Com a sua imagem) -->
+                        <div class="relative w-full aspect-[9/16] bg-black rounded-xl md:rounded-2xl overflow-hidden">
+                            <!-- SUA IMAGEM AQUI -->
+                            <img src="Totem/menu-combo.png" alt="Menu Board Digital - Super Combo Hambúrguer" class="w-full h-full object-cover">
+
+                            <!-- Efeito de Vidro da Tela (Glass glare) -->
+                            <div class="absolute top-0 left-0 w-[150%] h-[150%] bg-gradient-to-br from-white/10 via-transparent to-transparent -translate-x-[20%] -translate-y-[20%] rotate-12 pointer-events-none"></div>
+
+                            <!-- Efeito de Luz Interna (Simulando o backlight do monitor) -->
+                            <div class="absolute inset-0 shadow-[inset_0_0_30px_rgba(0,0,0,0.5)] pointer-events-none"></div>
+                        </div>
+
+                    </div>
+
+                    <!-- Base de sustentação do Totem (Detalhe realista) -->
+                    <div class="w-24 h-6 bg-gradient-to-b from-[#222] to-[#0a0a0a] border-x border-gray-700 z-0"></div>
+                    <div class="w-40 h-3 bg-gradient-to-b from-[#333] to-[#111] rounded-t border-t border-white/10 z-0 shadow-[0_5px_10px_rgba(0,0,0,0.8)]"></div>
+                </div>
+
+                <!-- Elementos Flutuantes de Conversão (Prova de Valor) -->
+                <!-- Card flutuante 1 (Esquerda) -->
+                <div class="absolute top-[20%] -left-4 md:left-4 lg:-left-12 bg-white/10 backdrop-blur-md border border-white/20 p-4 rounded-2xl shadow-2xl z-30 animate-[sway_6s_ease-in-out_infinite]">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-green-500/20 flex items-center justify-center">
+                            <i class="fa-solid fa-arrow-trend-up text-green-400"></i>
+                        </div>
+                        <div>
+                            <p class="text-white font-black text-xl leading-none">+35%</p>
+                            <p class="text-gray-300 text-xs mt-1">Ticket Médio</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card flutuante 2 (Direita) -->
+                <div class="absolute bottom-[25%] -right-4 md:right-4 lg:-right-8 bg-white/10 backdrop-blur-md border border-brand-yellow/30 p-3 rounded-2xl shadow-2xl z-30 animate-[sway_8s_ease-in-out_infinite_reverse]">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-brand-yellow/20 flex items-center justify-center">
+                            <i class="fa-solid fa-eye text-brand-yellow"></i>
+                        </div>
+                        <div>
+                            <p class="text-white font-black text-lg leading-none">Atenção</p>
+                            <p class="text-gray-300 text-xs mt-1">Magnética no PDV</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção de FAQ (Perguntas & Respostas) -->
+    <section id="faq" class="relative z-10 w-full bg-brand-dark bg-industrial overflow-hidden py-24 px-4 lg:px-12 border-t border-white/5">
+
+        <!-- Estilos do accordion (escopo desta seção) -->
+        <style>
+            .faq { margin-top: 8px; }
+            .faq__item { margin-bottom: 12px; border: 1px solid rgba(255,255,255,.1); border-radius: 14px; background: rgba(255,255,255,.03); overflow: hidden; transition: border-color .2s ease, background .2s ease; }
+            .faq__item.is-open { border-color: rgba(243,182,31,.5); background: rgba(243,182,31,.06); }
+            .faq__q { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 22px; background: transparent; border: 0; cursor: pointer; text-align: left; color: #fff; font-weight: 700; font-size: 1.05rem; line-height: 1.35; transition: color .2s ease; }
+            .faq__q:hover { color: #f3b61f; }
+            .faq__item.is-open .faq__q { color: #f3b61f; }
+            .faq__icon { flex: 0 0 auto; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: rgba(255,255,255,.08); color: #f3b61f; font-size: 12px; transition: transform .3s ease, background .2s ease, color .2s ease; }
+            .faq__item.is-open .faq__icon { transform: rotate(45deg); background: #f3b61f; color: #0a0d27; }
+            .faq__a { max-height: 0; overflow: hidden; transition: max-height .35s ease; }
+            .faq__a-inner { padding: 0 22px 20px; color: #cbd5e1; line-height: 1.65; }
+            @media (prefers-reduced-motion: reduce) { .faq__a, .faq__icon { transition: none; } }
+        </style>
+
+        <!-- Spotlight sutil -->
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[50vw] h-[50vh] bg-brand-light opacity-10 blur-[120px] rounded-full pointer-events-none z-0"></div>
+
+        <div class="max-w-3xl mx-auto relative z-10">
+
+            <!-- Cabeçalho -->
+            <div class="text-center mb-12">
+                <span class="inline-flex items-center gap-2 py-1 px-3 rounded-full bg-brand-yellow/10 text-brand-yellow font-bold uppercase tracking-widest text-xs mb-4 border border-brand-yellow/20">
+                    <i class="fa-solid fa-circle-question"></i> Tira-dúvidas
+                </span>
+                <h2 class="text-3xl md:text-5xl font-black text-white uppercase tracking-tight mb-4">Perguntas Frequentes</h2>
+                <p class="text-gray-400 text-lg max-w-2xl mx-auto">As dúvidas mais comuns antes de tirar o seu projeto do papel. Não achou a sua? É só chamar a gente.</p>
+            </div>
+
+            <!-- Accordion -->
+            <div class="faq" id="faq-list">
+
+                <div class="faq__item">
+                    <button class="faq__q" type="button" aria-expanded="false">
+                        <span>Quanto tempo leva pra ficar pronto?</span>
+                        <i class="fa-solid fa-plus faq__icon"></i>
+                    </button>
+                    <div class="faq__a"><div class="faq__a-inner">
+                        <p>Depende do material e do tamanho do projeto. Adesivos e cartões costumam sair em poucos dias, enquanto fachadas em ACM ou letra caixa com LED levam um pouco mais por causa da produção e instalação. No orçamento a gente já passa o prazo exato — e ele é levado a sério.</p>
+                    </div></div>
+                </div>
+
+                <div class="faq__item">
+                    <button class="faq__q" type="button" aria-expanded="false">
+                        <span>Vocês criam a arte ou preciso enviar pronta?</span>
+                        <i class="fa-solid fa-plus faq__icon"></i>
+                    </button>
+                    <div class="faq__a"><div class="faq__a-inner">
+                        <p>Os dois! Temos uma equipe de design que cria a identidade visual do zero, adapta o que você já tem ou finaliza um arquivo pra impressão. Se você já manda a arte pronta e no padrão certo, a gente vai direto pra produção.</p>
+                    </div></div>
+                </div>
+
+                <div class="faq__item">
+                    <button class="faq__q" type="button" aria-expanded="false">
+                        <span>A instalação está inclusa?</span>
+                        <i class="fa-solid fa-plus faq__icon"></i>
+                    </button>
+                    <div class="faq__a"><div class="faq__a-inner">
+                        <p>Sim. Temos equipe própria de aplicadores treinados para instalação de fachadas, adesivação, envelopamento e displays — com acabamento limpo, seguro e sem bolhas. A instalação entra no orçamento de acordo com o serviço.</p>
+                    </div></div>
+                </div>
+
+                <div class="faq__item">
+                    <button class="faq__q" type="button" aria-expanded="false">
+                        <span>Quais materiais e serviços vocês trabalham?</span>
+                        <i class="fa-solid fa-plus faq__icon"></i>
+                    </button>
+                    <div class="faq__a"><div class="faq__a-inner">
+                        <p>Fachadas e letreiros em ACM, acrílico, PVC e letra caixa (com ou sem LED), adesivação e vitrines, envelopamento de frota em vinil automotivo, cartões e papelaria premium (hot stamping, verniz UV, laminação fosca) e displays luminosos e menu boards digitais.</p>
+                    </div></div>
+                </div>
+
+                <div class="faq__item">
+                    <button class="faq__q" type="button" aria-expanded="false">
+                        <span>Como funciona o orçamento e o pagamento?</span>
+                        <i class="fa-solid fa-plus faq__icon"></i>
+                    </button>
+                    <div class="faq__a"><div class="faq__a-inner">
+                        <p>O orçamento é gratuito e sai em até 24h, com valores claros e sem letras miúdas. É só mandar seu projeto ou sua ideia pelo WhatsApp. O pagamento pode ser feito via Pix, cartão ou transferência, e serviços maiores podem ser parcelados — a gente combina na proposta.</p>
+                    </div></div>
+                </div>
+
+                <div class="faq__item">
+                    <button class="faq__q" type="button" aria-expanded="false">
+                        <span>Vocês atendem outras cidades?</span>
+                        <i class="fa-solid fa-plus faq__icon"></i>
+                    </button>
+                    <div class="faq__a"><div class="faq__a-inner">
+                        <p>Atendemos toda a região com instalação própria e enviamos peças que não precisam de instalação (como cartões, adesivos e displays) para outras localidades. Fala com a gente que verificamos a melhor forma de atender a sua cidade.</p>
+                    </div></div>
+                </div>
+
+            </div>
+
+            <!-- CTA de apoio -->
+            <div class="mt-12 text-center">
+                <p class="text-gray-400 mb-4">Ficou com alguma dúvida que não está aqui?</p>
+                <a href="#" class="inline-flex items-center justify-center gap-3 bg-green-500 text-white font-bold text-lg py-3 px-8 rounded-xl shadow-lg shadow-green-500/25 hover:bg-green-600 hover:scale-105 transition-all duration-200">
+                    <i class="fa-brands fa-whatsapp text-2xl"></i> Perguntar no WhatsApp
+                </a>
+            </div>
+
+        </div>
+
+        <script>
+            (function () {
+                var items = document.querySelectorAll('#faq-list .faq__item');
+                items.forEach(function (item) {
+                    var q = item.querySelector('.faq__q');
+                    var a = item.querySelector('.faq__a');
+                    q.addEventListener('click', function () {
+                        var wasOpen = item.classList.contains('is-open');
+                        // Fecha todos (comportamento sanfona: um aberto por vez)
+                        items.forEach(function (it) {
+                            it.classList.remove('is-open');
+                            it.querySelector('.faq__q').setAttribute('aria-expanded', 'false');
+                            it.querySelector('.faq__a').style.maxHeight = null;
+                        });
+                        if (!wasOpen) {
+                            item.classList.add('is-open');
+                            q.setAttribute('aria-expanded', 'true');
+                            a.style.maxHeight = a.scrollHeight + 'px';
+                        }
+                    });
+                });
+            })();
+        </script>
+    </section>
+
+    <!-- Seção de Fechamento (Placa / CTA final + Rodapé) -->
+    <section class="relative z-10 w-full bg-brand-dark bg-industrial overflow-hidden pt-24 pb-16 px-4">
+
+        <!-- Spotlight atrás da placa -->
+        <div class="absolute top-[28%] left-1/2 -translate-x-1/2 w-[60vw] h-[50vh] bg-brand-yellow opacity-10 blur-[110px] rounded-full pointer-events-none z-0"></div>
+
+        <!-- Cabos de aço segurando a placa -->
+        <div class="absolute top-0 left-[22%] md:left-[34%] w-1.5 h-24 md:h-32 bg-gradient-to-b from-gray-900 to-gray-400 shadow-[2px_0_5px_rgba(0,0,0,0.5)] z-0"></div>
+        <div class="absolute top-0 right-[22%] md:right-[34%] w-1.5 h-24 md:h-32 bg-gradient-to-b from-gray-900 to-gray-400 shadow-[2px_0_5px_rgba(0,0,0,0.5)] z-0"></div>
+
+        <div class="max-w-4xl mx-auto relative z-10">
+
+            <!-- A Placa -->
+            <div class="light-box metal-frame rounded-2xl p-8 md:p-16 relative animate-sway origin-top">
+
+                <!-- Parafusos -->
+                <div class="screw top-3 left-3"></div>
+                <div class="screw top-3 right-3"></div>
+                <div class="screw bottom-3 left-3"></div>
+                <div class="screw bottom-3 right-3"></div>
+
+                <!-- Reflexo de luz passando na placa -->
+                <div class="absolute inset-0 overflow-hidden rounded-lg pointer-events-none">
+                    <div class="absolute top-0 left-0 w-[200%] h-full bg-gradient-to-r from-transparent via-white/40 to-transparent animate-shine opacity-50"></div>
+                </div>
+
+                <div class="relative z-10 text-center flex flex-col items-center">
+
+                    <!-- Etiqueta -->
+                    <div class="bg-brand-light text-white text-xs font-bold uppercase tracking-widest py-1.5 px-4 rounded-full mb-6 transform -rotate-2 shadow-md border border-blue-400 inline-block">
+                        Bora tirar do papel?
+                    </div>
+
+                    <!-- Headline Letra Caixa -->
+                    <h2 class="text-4xl md:text-6xl font-black uppercase leading-[1.1] tracking-tighter mb-4 text-brand-dark">
+                        Vamos imprimir a sua<br>próxima <span class="text-3d-yellow inline-block animate-flicker">grande ideia</span>.
+                    </h2>
+
+                    <p class="text-lg md:text-xl text-gray-600 font-medium max-w-xl mx-auto mt-4 mb-10">
+                        Não importa o tamanho do desafio. Mande seu projeto para nós e garanta um orçamento claro, material premium e entrega no prazo.
+                    </p>
+
+                    <!-- Botões de Ação físicos -->
+                    <div class="flex flex-col sm:flex-row items-center gap-4 w-full justify-center">
+                        <a href="#" class="group relative bg-brand-dark text-white font-bold text-lg py-4 px-10 rounded-xl shadow-[0_6px_0_#060817,0_15px_20px_rgba(0,0,0,0.4)] hover:shadow-[0_2px_0_#060817,0_5px_10px_rgba(0,0,0,0.4)] hover:translate-y-[4px] transition-all duration-150 w-full sm:w-auto text-center flex items-center justify-center gap-3">
+                            Faça seu Orçamento
+                            <i class="fa-solid fa-arrow-right text-brand-yellow group-hover:translate-x-1 transition-transform"></i>
+                        </a>
+                        <a href="#" class="group bg-white text-brand-dark border-2 border-gray-200 font-bold text-lg py-4 px-8 rounded-xl shadow-[0_6px_0_#cbd5e1] hover:shadow-[0_2px_0_#cbd5e1] hover:translate-y-[4px] hover:border-brand-yellow transition-all duration-150 w-full sm:w-auto text-center flex items-center justify-center gap-3">
+                            <i class="fa-brands fa-whatsapp text-2xl text-green-500"></i>
+                            Chamar no WhatsApp
+                        </a>
+                    </div>
+
+                </div>
+
+                <!-- Selo no canto (garantia) -->
+                <div class="absolute -bottom-6 -right-6 md:-right-8 bg-brand-yellow text-brand-dark w-24 h-24 md:w-28 md:h-28 rounded-full flex flex-col items-center justify-center shadow-xl border-4 border-white transform rotate-12 z-20 hover:rotate-0 transition duration-300 cursor-default">
+                    <i class="fa-solid fa-thumbs-up text-xl md:text-2xl mb-1"></i>
+                    <span class="text-[10px] md:text-xs font-black uppercase leading-tight text-center">Orçamento<br>Grátis</span>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Rodapé -->
+        <footer class="max-w-4xl mx-auto relative z-10 mt-20 pt-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4 text-gray-400">
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 bg-brand-yellow rounded-full flex items-center justify-center text-brand-dark font-bold shadow-[0_0_15px_rgba(243,182,31,0.5)]"><i class="fa-solid fa-lightbulb"></i></div>
+                <span class="font-bold text-lg text-white">FÁBRICA</span>
+            </div>
+            <p class="text-sm text-center">© 2026 Fábrica Comunicação Visual · Feito para dar destaque.</p>
+            <div class="flex gap-4 text-lg">
+                <a href="#" aria-label="Instagram" class="hover:text-brand-yellow transition"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" aria-label="WhatsApp" class="hover:text-brand-yellow transition"><i class="fa-brands fa-whatsapp"></i></a>
+                <a href="#" aria-label="Facebook" class="hover:text-brand-yellow transition"><i class="fa-brands fa-facebook"></i></a>
+            </div>
+        </footer>
+
+    </section>
+
+</body>
+</html>
